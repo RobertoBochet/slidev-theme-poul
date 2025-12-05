@@ -12,7 +12,7 @@ const poul_position = [45.4771659, 9.2297918];
 // const mapID = useTemplateRef('map')
 
 onMounted(() => {
-  const map = new Map("map").setView(poul_position, 17);
+  const map = new Map("map", {keyboard: false}).setView(poul_position, 17);
 
   new TileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors',
