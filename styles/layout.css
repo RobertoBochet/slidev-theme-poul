@@ -1,13 +1,10 @@
 :root {
-  --theme-primary: #ffc600;
-  --slidev-slide-container-background: #191919;
-  --slidev-theme-primary: var(--theme-primary);
-  --main-font: Source Sans Pro, Helvetica, sans-serif;
+  --theme-primary: #ffc500;
+  --color-text: #ffc600;
   --main-font-size: 38px;
   --main-color: white;
   --block-margin: 20px;
   --heading-margin: 0 0 20px 0;
-  --heading-font: Source Sans Pro, Helvetica, sans-serif;
   --heading-color: var(--theme-primary);
   --heading-line-height: 1.2;
   --heading-letter-spacing: normal;
@@ -39,13 +36,13 @@ h5,
 h6 {
   margin: var(--heading-margin);
   color: var(--heading-color);
-  font-family: var(--heading-font);
   font-weight: var(--heading-font-weight);
   line-height: var(--heading-line-height);
   letter-spacing: var(--heading-letter-spacing);
   text-transform: var(--heading-text-transform);
   text-shadow: var(--heading-text-shadow);
   word-wrap: break-word;
+  color: var(--color-text);
 }
 
 h1 {
@@ -92,4 +89,11 @@ b {
 
 em {
   font-style: italic;
+}
+
+a {
+  color: var(--link-color);
+ &:hover {
+  color: var(--link-color-hover)
+ }
 }

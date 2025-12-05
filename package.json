@@ -17,19 +17,13 @@
   },
   "dependencies": {
     "@slidev/types": "^52.9.1",
-    "leaflet": "^1.9.4"
+    "leaflet": "^2.0.0-alpha.1"
   },
   "devDependencies": {
     "@slidev/cli": "^52.9.1"
   },
   "//": "Learn more: https://sli.dev/guide/write-theme.html",
   "slidev": {
-    "colorSchema": "dark",
-    "defaults": {
-      "fonts": {
-        "sans": "Nunito Sans",
-        "mono": "Fira Code"
-      }
-    }
+    "colorSchema": "dark"
   }
 }
