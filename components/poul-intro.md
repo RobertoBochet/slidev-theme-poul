@@ -58,6 +58,14 @@ class: my-cool-content-on-the-left
 **Creative <s>Cazzeggio</s> Development**
 
 ---
+#layout: center
+---
+
+# Where are we?
+
+Politecnico di Milano (Leonardo campus), building 9A<br><b>Come visit us!</b>
+
+<small>Make sure to check <a href="https://bits.poul.org/">BITS</a> to know if the headquarters are open!</small>
 
 <Map/>
 

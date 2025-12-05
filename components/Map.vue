@@ -1,39 +1,37 @@
-<script>
-import L from "leaflet"
+<script setup>
+import { Map, TileLayer, Marker, Point } from "leaflet"
+import { onMounted, useTemplateRef } from "vue";
+
+import "leaflet/dist/leaflet.css";
 
 // This script initializes a Leaflet map centered to POuL headquarters
 // Docs: https://leafletjs.com/examples/quick-start/
 
 const poul_position = [45.4771659, 9.2297918];
 
-const mapID = document.getElementById("lmap")
+// const mapID = useTemplateRef('map')
 
-const map = L.map(mapID, {
-  keyboard: false
-});
+onMounted(() => {
+  const map = new Map("map").setView(poul_position, 17);
 
-const layer = L.tileLayer('http://{s}.tile.osm.org/{z}/{x}/{y}.png', {
-    attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors'
-}).addTo(map);
+  new TileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors',
+  }).addTo(map);
 
-map.setView([45.47812, 9.22812], 17);
+  const marker = new Marker(poul_position).addTo(map);
+  const offset=new Point(0, 700);
 
-const marker = L.marker(poul_position).addTo(map);
-marker.bindPopup('<b>We are here!</b><br>POuL headquarters<br> Politecnico di Milano (Leonardo),<br>Building 9A, ground floor<br><a href="https://go.polimi.it/maps/MIA0113">PoliMaps</a> &bullet; <a href="https://www.openstreetmap.org/node/6284640534">OpenStreetMap</a>', offset=L.point(0,700));
+  marker.bindPopup('<b>We are here!</b><br>POuL headquarters<br> Politecnico di Milano (Leonardo),<br>Building 9A, ground floor<br><a href="https://go.polimi.it/maps/MIA0113">PoliMaps</a> &bullet; <a href="https://www.openstreetmap.org/node/6284640534">OpenStreetMap</a>', offset);
 
-// // The map container changes size once displayed. We force map redraw when we reach the map slide. (This is a workaround)
-// Reveal.on( 'slidechanged', event => {
-//   if (Reveal.getCurrentSlide().className.includes("poul-map")) {
-//   map.invalidateSize();
-//   }
-// } );
-
+  // // The map container changes size once displayed. We force map redraw when we reach the map slide. (This is a workaround)
+  // Reveal.on( 'slidechanged', event => {
+  //   if (Reveal.getCurrentSlide().className.includes("poul-map")) {
+  //   map.invalidateSize();
+  //   }
+  // } );
+})
 </script>
 
 <template>
-  <div class="slidev-layout map">
-    <div class="my-auto">
-      <div class="lmap"></div>
-    </div>
-  </div>
+      <div ref="map" id="map" class="p-5 h-300px"/>
 </template>
