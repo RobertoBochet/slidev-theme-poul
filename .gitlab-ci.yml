@@ -5,6 +5,7 @@ lint:
     - vale sync
     - vale components
     - vale layouts
+    - vale example.md
   when: manual
   allow_failure: true
 
