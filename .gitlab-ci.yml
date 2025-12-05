@@ -1,0 +1,9 @@
+lint:
+  stage: test
+  image: jdkato/vale:v3.13.0
+  script:
+    - vale sync
+    - vale slides
+  when: manual
+  allow_failure: true
+
