@@ -1,5 +1,10 @@
+stages:
+  - lint
+  - build
+  - deploy
+
 lint:
-  stage: test
+  stage: lint
   image: jdkato/vale:v3.13.0
   script:
     - vale sync
@@ -8,4 +13,12 @@ lint:
     - vale example.md
   when: manual
   allow_failure: true
-
+build:
+  stage: build
+  image: node:24-alpine
+  script:
+    - npm i
+    - npm run build
+  artifacts:
+    paths:
+      - dist
