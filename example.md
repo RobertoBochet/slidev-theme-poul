@@ -1,5 +1,18 @@
 ---
 theme: ./
+favicon: "/favicon.ico" #slides.poul.org/favicon.ico
+
+layout: image-left
+image: "/styles/poul/img/logo/logomark-lightbg.svg"
+backgroundSize: contain
+
+themeConfig:
+  primary: '#ffc500'
+  slide-container-background: '#191919'
+fonts:
+  sans: "Source Sans Pro,Helvetica,sans-serif"
+  mono: monospace
+  provider: none
 ---
 
 # POuL theme starter
@@ -11,7 +24,7 @@ This is the intro page le parole in italiano!
   </span>
 
 ---
-src: ./components/poul-intro.md
+src: ./layouts/poul-intro.md
 ---
 
 # What is Slidev?
