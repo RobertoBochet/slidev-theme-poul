@@ -1,11 +1,9 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { handleBackground } from '@slidev/client/layoutHelper.ts'
 
-const props = defineProps({
+const { image, backgroundSize } = defineProps({
     image: {
         type: String,
-        default: "../styles/poul/img/logo/logomark-white.svg"
+        default: "/styles/poul/img/logo/logomark-white.svg"
     },
     backgroundSize: {
         type: String,
@@ -13,28 +11,18 @@ const props = defineProps({
     },
 })
 
-const style = computed(() => handleBackground(props.image, false, props.backgroundSize) )
-
 </script>
 
 <template>
-    <div class="slidev-layout slidev-layout-image-bg center h-full grid place-content-center" :style="style">
-        <slot/>
+    <div class="slidev-layout bg-image center h-full grid place-content-center before:absolute before:inset-0 before:content-empty before:opacity-30"
+        :style="{ '--image': `url('${image}')` }">
+        <slot />
     </div>
 </template>
 
 <style>
-.slidev-layout-image-bg::before {
-  content: "";
-  position: absolute;
-  inset: 0;                     /* top/right/bottom/left = 0 */
-  background: rgba(0, 0, 0, 0.75);
-  z-index: 0;                   /* sotto il contenuto */
-}
-
-/* Porta il contenuto sopra l'overlay */
-.slidev-layout-image-bg > * {
-  position: relative;
-  z-index: 1;
+.bg-image::before {
+    background: var(--image) no-repeat center;
+    background-size: v-bind(backgroundSize);
 }
 </style>
