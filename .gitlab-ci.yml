@@ -1,6 +1,7 @@
 stages:
   - lint
   - build
+  - publish
   - deploy
 
 lint:
