@@ -62,5 +62,5 @@ publish-nightly:
     - cat <<< $(jq ".publishConfig[\"${COMPANY}:registry\"] = \"https://${REGISTRY}\"" package.json) > package.json
     - echo "${SCOPE}:registry=https://${REGISTRY}" > .npmrc
     - echo "//${REGISTRY}:_authToken=${CI_JOB_TOKEN}" >> .npmrc
-    - npm version prerelease --preid=nightly.$COMMIT_HASH --no-git-tag-version
-    - npm publish --tag nightly
+    - npm version prerelease --preid=nightly.$CI_COMMIT_SHORT_SHA --no-git-tag-version
+    - npm publish
