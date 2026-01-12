@@ -1,6 +1,5 @@
 ---
 theme: ./
-favicon: "/favicon.ico" #slides.poul.org/favicon.ico
 
 layout: image-left
 image: "/styles/poul/img/logo/logomark-lightbg.svg"

@@ -9,9 +9,7 @@ lint:
   image: jdkato/vale:v3.13.0
   script:
     - vale sync
-    - vale components
-    - vale layouts
-    - vale example.md
+    - vale components layouts example.md
   when: manual
   allow_failure: true
 build:
