@@ -12,6 +12,7 @@ lint:
     - vale components layouts example.md
   when: manual
   allow_failure: true
+
 build:
   stage: build
   image: node:24-alpine
@@ -22,30 +23,22 @@ build:
     paths:
       - dist
 
-# publish:
-#   rules:
-#     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
-#     - if: '$CI_COMMIT_TAG =~ /^v([0-9]+\.[0-9]+\.[0-9]+)$/'
-#   stage: publish
-#   dependencies:
-#     - build
-#   image: node:23-slim
-#   before_script:
-#     - apt update
-#     - apt install -y jq
-#   script:
-#     - export SCOPE=$(cat package.json | jq -r '.name')
-#     - export COMPANY=$(echo "$SCOPE" | awk -F\/ '{print $1}')
-#     - export REGISTRY=${CI_SERVER_HOST}/api/v4/projects/${CI_PROJECT_ID}/packages/npm/
-#     - cat <<< $(jq ".publishConfig[\"${COMPANY}:registry\"] = \"https://${REGISTRY}\"" package.json) > package.json
-#     - echo "${SCOPE}:registry=https://${REGISTRY}" > .npmrc
-#     - echo "//${REGISTRY}:_authToken=${CI_JOB_TOKEN}" >> .npmrc
-#     - npm publish
+publish:
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_TAG =~ /^v([0-9]+\.[0-9]+\.[0-9]+)$/'
+  stage: publish
+  dependencies:
+    - build
+  image: node:23-alpine
+  script:
+    - export SCOPE=$(cat package.json | jq -r '.name')
+    - export COMPANY=$(echo "$SCOPE" | awk -F\/ '{print $1}')
+    - echo "//registry.npmjs.org/:_authToken=$NPM_TOKEN" > ~/.npmrc
+    - npm publish --access public
 
 publish-nightly:
   rules:
     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
-    # - if: '$CI_COMMIT_TAG =~ /^v([0-9]+\.[0-9]+\.[0-9]+)$/'
   stage: publish
   dependencies:
     - build
@@ -62,3 +55,4 @@ publish-nightly:
     - echo "//${REGISTRY}:_authToken=${CI_JOB_TOKEN}" >> .npmrc
     - npm version prerelease --preid=nightly.$CI_COMMIT_SHORT_SHA --no-git-tag-version
     - npm publish
+
