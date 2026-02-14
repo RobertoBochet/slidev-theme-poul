@@ -1,26 +1,40 @@
 ---
 theme: ./
 
-layout: image-left
-image: "/styles/poul/img/logo/logomark-lightbg.svg"
-backgroundSize: contain
-
 themeConfig:
-  primary: '#ffc500'
-  slide-container-background: '#191919'
+  primary: "#ffc500"
+  slide-container-background: "#191919"
 fonts:
   sans: "Source Sans Pro,Helvetica,sans-serif"
   mono: monospace
   provider: none
+
+transition: view-transition
+
+#####
+layout: intro
+hideInToc: true
+
+# apply UnoCSS classes to the current slide
+class: text-center
+
+author: Richard Stallmann <info@poul.org>, Linus Torvalds <linus@poul.org>
+speakers: Linus Torvalds <linus@poul.org>
+# specialThanks: Rettore <rettore@polimi.it>
+
+sourceCode: github.com/microsoft/windows-terminal
+license: CC-BY-SA-4.0
+
+image: /img/logo/logomark-lightbg.svg
+backgroundSize: contain
+# some information about your slides (markdown enabled)
+title: POuL theme
 ---
 
-# POuL theme starter
+<!-- Description -->
 
-This is the intro page le parole in italiano!
+## One of best Microsoft Windows(R) text editor!
 
-<span @click="$slidev.nav.next" class="px-2 py-1 rounded cursor-pointer" flex="~ justify-center items-center gap-2" hover="bg-white bg-opacity-10">
-    Press Space for next page <div class="i-carbon:arrow-right inline-block"/>
-  </span>
 
 ---
 src: ./layouts/poul-intro.md
@@ -49,46 +63,6 @@ Read more about [Why Slidev?](https://sli.dev/guide/why)
 
 Hover on the bottom-left corner to see the navigation's controls panel
 
-## Keyboard Shortcuts
-
-|     |     |
-| --- | --- |
-| <kbd>space</kbd> / <kbd>tab</kbd> / <kbd>right</kbd> | next animation or slide |
-| <kbd>left</kbd>  / <kbd>shift</kbd><kbd>space</kbd> | previous animation or slide |
-| <kbd>up</kbd> | previous slide |
-| <kbd>down</kbd> | next slide |
-
 ---
-layout: image-right
-image: https://cover.sli.dev
+layout: outro
 ---
-
-# Code
-
-Use code snippets and get the highlighting directly!
-
-<em>uhm</em>
-
-```ts
-interface User {
-  id: number
-  firstName: string
-  lastName: string
-  role: string
-}
-
-function updateUser(id: number, update: Partial<User>) {
-  const user = getUser(id)
-  const newUser = { ...user, ...update }
-  saveUser(id, newUser)
-}
-```
-
----
-layout: center
-class: "text-center"
----
-
-# Learn More
-
-[Documentation](https://sli.dev) / [GitHub Repo](https://github.com/slidevjs/slidev)

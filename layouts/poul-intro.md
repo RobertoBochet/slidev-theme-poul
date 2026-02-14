@@ -10,6 +10,8 @@ formed by students from [Politecnico di Milano](https://polimi.it/)
 
 ---
 layout: image-bg
+image: /img/images/course.jpg
+backgroundSize: cover
 ---
 
 # What do we do?
@@ -18,6 +20,8 @@ We promote the use of **[Free and Open Source Software](https://en.wikipedia.org
 
 ---
 layout: image-bg
+image: /img/images/events.jpg
+backgroundSize: cover
 ---
 
 # What do we do?
@@ -25,6 +29,8 @@ We tinker with **software and hardware** and share knowledge with anyone who is 
 
 ---
 layout: image-bg
+image: /img/images/cc.png
+backgroundSize: cover
 ---
 
 # What do we do?
@@ -35,6 +41,8 @@ layout: image-bg
 
 ---
 layout: image-bg
+image: /img/images/sede.jpg
+backgroundSize: cover
 ---
 
 # Where are we?

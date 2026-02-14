@@ -1,5 +1,5 @@
 {
-  "name": "@politecnicoopenunixlabs/poul-slidev-theme",
+  "name": "@politecnicoopenunixlabs/slidev-theme-poul",
   "version": "0.0.0",
   "type": "module",
   "keywords": [
@@ -16,6 +16,7 @@
     "screenshot": "slidev export example.md --format png"
   },
   "dependencies": {
+    "@iconify-json/carbon": "^1.2.18",
     "@slidev/types": "^52.9.1",
     "leaflet": "^2.0.0-alpha.1"
   },
