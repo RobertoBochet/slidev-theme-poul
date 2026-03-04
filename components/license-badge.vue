@@ -1,10 +1,14 @@
 <script setup lang="ts">
-import { computed } from "vue"
-import { getLicense, getSourceCode } from "./utilities/source_code"
+import { useLicense, useSourceCode } from "../hooks"
 
-const props = defineProps({
+const {
+  hideText,
+  hideSourceCode,
+  class: _class
+} = defineProps({
   class: {
-    type: String
+    type: String,
+    default: "flex flex-col items-center justify-center"
   },
   hideText: {
     type: Boolean,
@@ -16,20 +20,20 @@ const props = defineProps({
   }
 })
 
-const license = computed(() => getLicense($slidev))
-const sourceCode = computed(() => getSourceCode($slidev))
+const license = useLicense()
+const sourceCode = useSourceCode()
 </script>
 
 <template>
-  <div v-if="license" :class="props.class">
+  <div v-if="license" :class="_class">
     <a rel="license noreferrer" :href="license.link" target="_blank">
-      <img :src="license.badge" :alt="license.name" :title="license.name" />
+      <img :src="license.badge" :alt="license.name" />
     </a>
-    <div class="text-3" v-if="!props.hideText">
+    <div v-if="!hideText" class="text-2 text-center">
       This work is licensed under a<br />
       <a rel="license noreferrer" :href="license.link" target="_blank">{{ license.name }}</a>
       .<br />
-      <div v-if="sourceCode && !props.hideSourceCode">
+      <div v-if="sourceCode && !hideSourceCode">
         Source code available <a :href="sourceCode.url" target="_blank" rel="noreferrer">here</a>
       </div>
     </div>
