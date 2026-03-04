@@ -1,58 +1,20 @@
-<script setup lang=ts>
-import { computed, Fragment } from 'vue';
-import { getPeople } from './utilities/metadata';
+<script setup lang="ts">
+import { PropType } from "vue"
+import { Person } from "../types/credits"
 
-const people = computed(() => getPeople($slidev))
-const { authors, speakers, specialThanks } = people.value
-
-const { short } = defineProps({
-    short: {
-        type: Boolean,
-        default: true
-    },
+const { people } = defineProps({
+  people: {
+    type: Array as PropType<Person[]>,
+    required: true
+  }
 })
-
-console.log(short)
 </script>
 
 <template>
-    <box v-if="speakers">
-        <h3>Speakers</h3>
-        <p class="p-5 flex flex-col" v-for="{ name, email } in speakers">
-            <span>{{ name }}</span>
-            <small v-if="email"><a :href="`mailto:${email}`">{{ email }}</a></small>
-        </p>
-    </box>
-    <box v-if="authors && !short">
-        <h3>Slides Authors</h3>
-        <p class="p-5 flex flex-col" v-for="{ name, email } in authors">
-            <span>{{ name }}</span>
-            <small v-if="email"><a :href="`mailto:${email}`">{{ email }}</a></small>
-        </p>
-    </box>
-    <box v-if="specialThanks && !short">
-        <h3>Special Thanks To</h3>
-        <p class="p-5 flex flex-col" v-for="{ name, email } in specialThanks">
-            <span>{{ name }}</span>
-            <small v-if="email"><a :href="`mailto:${email}`">{{ email }}</a></small>
-        </p>
-    </box>
+  <div class="flex justify-evenly">
+    <div v-for="{ name, email } in people" :key="name" class="px-3 flex flex-col items-center text-center">
+      <span class="leading-none text-[var(--slidev-theme-primary)]">{{ name }}</span>
+      <a v-if="email" :href="`mailto:${email}`" class="text-xs mt-1">{{ email }}</a>
+    </div>
+  </div>
 </template>
-
-<style>
-box {
-    background-color: #ffc500;
-    border-radius: 25px;
-    padding: 5px;
-    margin: 5px;
-    
-    color: black;
-
-    h3{
-        color: black;
-    }
-    a:hover{
-        color: blue!important;
-    }
-}
-</style>
