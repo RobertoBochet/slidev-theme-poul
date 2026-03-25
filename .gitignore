@@ -7,3 +7,4 @@ dist
 .idea/
 .vscode/
 components.d.ts
+*.tgz
