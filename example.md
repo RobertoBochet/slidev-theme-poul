@@ -1,68 +1,218 @@
 ---
-theme: ./
-
-themeConfig:
-  primary: "#ffc500"
-  slide-container-background: "#191919"
-fonts:
-  sans: "Source Sans Pro,Helvetica,sans-serif"
-  mono: monospace
-  provider: none
-
-transition: view-transition
-
-#####
-layout: intro
-hideInToc: true
-
-# apply UnoCSS classes to the current slide
-class: text-center
-
-author: Richard Stallmann <info@poul.org>, Linus Torvalds <linus@poul.org>
-speakers: Linus Torvalds <linus@poul.org>
-# specialThanks: Rettore <rettore@polimi.it>
-
-sourceCode: github.com/microsoft/windows-terminal
+title: POuL sli.dev theme
+info: |
+  Politecnico Open unix Labs official sli.dev theme
+keywords: slidev,theme,slidev-theme,POuL
+sourceCode: https://gitlab.poul.org/corsi/templates/slidev-theme.git
 license: CC-BY-SA-4.0
 
-image: /img/logo/logomark-lightbg.svg
-backgroundSize: contain
-# some information about your slides (markdown enabled)
-title: POuL theme
+credits:
+  - name: Richard Stallmann
+    email: info@poul.org
+  - name: Linus Torvalds
+    email: linus@poul.org
+    role: [author, speaker]
+
+theme: ./
+
+#####
+layout: intro-classic
+hideInToc: true
+class: text-center
 ---
 
-<!-- Description -->
+# Politecnico Open unix Labs
 
-## One of best Microsoft Windows(R) text editor!
-
-
----
-src: ./layouts/poul-intro.md
----
-
-# What is Slidev?
-
-Slidev is a slide maker and presentation tool designed for developers. It includes the following features:
-
-- 📝 **Text-based** - focus on your content with Markdown, then style it later
-- 🎨 **Themable** - themes can be shared and reused as npm packages
-- 🧑‍💻 **Developer Friendly** - code highlighting, live coding with autocompletion
-- 🤹 **Interactive** - embed Vue components to enhance your expressions
-- 🎥 **Recording** - built-in recording and camera view
-- 📤 **Portable** - export to PDF, PPTX, PNGs, or even a hostable SPA
-- 🛠 **Hackable** - virtually anything that's possible on a webpage is possible in Slidev
-
-<br>
-<br>
-
-Read more about [Why Slidev?](https://sli.dev/guide/why)
+## [sli.dev](https://sli.dev/) theme
 
 ---
+hideInToc: true
+---
 
-# Navigation
-
-Hover on the bottom-left corner to see the navigation's controls panel
+<Toc/>
 
 ---
-layout: outro
+layout: center
 ---
+
+# Layouts
+
+---
+title: layout `intro-classic`
+level: 2
+layout: intro-classic
+class: w-full h-full
+---
+
+<LayoutLabel layout="intro-classic"/>
+
+<SlotHighlight class="w-full h-full">
+
+This area is a layout slot
+
+`Slots` is a capability inherited from [Vue.js](https://vuejs.org/guide/components/slots.html)
+
+You can put what you want here
+
+</SlotHighlight>
+
+---
+layout: intro-classic
+class: text-center
+hideInToc: true
+---
+
+<a href="https://poul.org/courses/git/" class="flex justify-center border-0! items-center">
+    <carbon-logo-git class="text-13 text-[#f14e32] relative top-[5px]" />
+    <h3 class="text-10! font-bold">
+      <span class="text-[#f14e32]">git</span> course 2026
+    </h3>
+</a>
+
+<h1 class="text-20! mt-6">
+    <span class="text-[#f14e32]">git</span> advanced
+</h1>
+
+---
+title: layout `outro-classic`
+level: 2
+layout: outro-classic
+class: flex-1
+---
+
+<LayoutLabel layout="outro-classic"/>
+
+<SlotHighlight class="w-full h-full area-highlight-red">
+</SlotHighlight>
+
+---
+layout: outro-classic
+hideInToc: true
+---
+
+<a href="https://poul.org/courses/git/" class="flex justify-center border-0! items-center">
+    <carbon-logo-git class="text-10 text-[#f14e32] relative top-[5px]" />
+    <h3 class="text-8! font-bold">
+      <span class="text-[#f14e32]">git</span> course 2026
+    </h3>
+</a>
+
+<h1 class="text-10! mt-2 text-center">
+    <span class="text-[#f14e32]">git</span> advanced
+</h1>
+
+---
+title: layout `center`
+level: 2
+layout: center
+---
+
+<LayoutLabel/>
+
+<SlotHighlight class="w-[500px] h-[200px]">
+
+In this layout the content is centered  
+`vertically` and `horizontally`
+
+</SlotHighlight>
+
+---
+title: layout `center-h`
+level: 2
+layout: center-h
+---
+
+<LayoutLabel/>
+
+<SlotHighlight class="w-[500px] h-[200px]">
+
+In this layout the content is centered `horizontally`
+
+</SlotHighlight>
+
+---
+title: layout `steps`
+level: 2
+layout: steps
+classMain: w-full
+classContent: flex-1 w-full
+---
+
+<LayoutLabel/>
+
+<SlotHighlight class="w-full h-[100px]">
+
+This slot should be used to contain constant content for all the steps
+
+</SlotHighlight>
+
+::steps::
+
+<SlotHighlight slot="steps" class="w-full h-[150px]  area-highlight-blue">
+
+This slot contains the list of the previous steps
+</SlotHighlight>
+
+::content::
+
+<SlotHighlight slot="content" class="w-full h-full area-highlight-red">
+
+Here you can put the content of the current step
+
+</SlotHighlight>
+
+---
+layout: center
+---
+
+# Components
+
+---
+level: 2
+layout: center-h
+---
+
+## Component `SlidesQRCode`
+
+```vue
+<SlidesQRCode />
+```
+
+<SlidesQRCode />
+
+---
+level: 2
+layout: center-h
+---
+
+## Component `NoteBox`
+
+```vue
+<NoteBox>
+  [...]
+</NoteBox>
+```
+
+<NoteBox class="w-[80%]">
+
+`<NoteBox>[...]</NoteBox>`
+
+</NoteBox>
+
+<NoteBox level="Info" class="w-[80%]">
+
+`<NoteBox level="Info">[...]</NoteBox>`
+
+</NoteBox>
+
+<NoteBox level="Warning" class="w-[80%]">
+
+`<NoteBox level="Warning">[...]</NoteBox>`
+
+</NoteBox>
+
+<NoteBox level="Alert" class="w-[80%]">
+
+`<NoteBox level="Alert">[...]</NoteBox>`
+
+</NoteBox>
