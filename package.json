@@ -5,17 +5,8 @@
     "slidev-theme",
     "slidev"
   ],
+  "license": "GPL-3.0",
   "type": "module",
-  "scripts": {
-    "build": "slidev build example.md",
-    "dev": "slidev example.md --open",
-    "export": "slidev export example.md",
-    "pack": "bun pm pack --ignore-scripts",
-    "publish": "bun publish --ignore-scripts",
-    "lint": "eslint './**/*.{ts,vue}'",
-    "lint:fix": "eslint --fix './**/*.{ts,vue}'",
-    "prepare": "simple-git-hooks"
-  },
   "files": [
     "assets",
     "components",
@@ -26,6 +17,16 @@
     "types",
     "uno.config.ts"
   ],
+  "scripts": {
+    "build": "slidev build example.md",
+    "dev": "slidev example.md --open",
+    "export": "slidev export example.md",
+    "lint": "eslint './**/*.{ts,vue}'",
+    "lint:fix": "eslint --fix './**/*.{ts,vue}'",
+    "pack": "bun pm pack --ignore-scripts",
+    "prepare": "simple-git-hooks",
+    "publish": "bun publish --ignore-scripts"
+  },
   "simple-git-hooks": {
     "pre-commit": "bun run lint-staged",
     "commit-msg": "bun run commitlint --edit $1"
