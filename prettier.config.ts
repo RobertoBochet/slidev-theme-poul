@@ -1,6 +1,6 @@
 import type { Config } from "prettier"
 
-export default {
+const config: Config = {
   semi: false,
   singleQuote: false,
   trailingComma: "none",
@@ -8,4 +8,6 @@ export default {
   tabWidth: 2,
   arrowParens: "avoid",
   useTabs: false
-} satisfies Config
+}
+
+export default config
