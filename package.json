@@ -50,5 +50,39 @@
   "engines": {
     "node": ">=24.0.0",
     "slidev": ">=52.0.0"
+  },
+  "slidev": {
+    "colorSchema": "both",
+    "defaults": {
+      "transition": "fade",
+      "fonts": {
+        "sans": "Source Sans Pro",
+        "mono": "DejaVu Mono",
+        "local": "Source Sans Pro,DejaVu Mono",
+        "weights": "300,400,700"
+      },
+      "favicon": "./favicon.ico",
+      "license": "CC-BY-SA-4.0",
+      "drawings": {
+        "presenterOnly": true
+      },
+      "presenter": true,
+      "browserExporter": false,
+      "download": true,
+      "export": {
+        "format": "pdf",
+        "timeout": 30000,
+        "dark": true,
+        "withClicks": false,
+        "withToc": true
+      },
+      "seoMeta": {
+        "ogTitle": "Politecnico Open unix Labs",
+        "ogUrl": "https://poul.org"
+      },
+      "defaults": {
+        "layout": "center"
+      }
+    }
   }
 }
