@@ -41,7 +41,6 @@
     "@fontsource/source-sans-pro": "^5.2.5",
     "@iconify-json/carbon": "^1.2.19",
     "@iconify/vue": "^5.0.0",
-    "@vue-leaflet/vue-leaflet": "^0.10.1",
     "leaflet": "^1.9.4",
     "qrcode.vue": "^3.8.0"
   },
