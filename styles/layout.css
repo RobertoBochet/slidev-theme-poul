@@ -1,118 +1,70 @@
 :root {
-  --theme-primary: #ffc500;
-  --color-text: #ffc600;
-  --main-font-size: 38px;
-  --main-color: white;
-  --block-margin: 20px;
-  --heading-margin: 0 0 20px 0;
-  --heading-color: var(--theme-primary);
-  --heading-line-height: 1.2;
-  --heading-letter-spacing: normal;
-  --heading-text-transform: none;
-  /* Try uppercase */
-  --heading-text-shadow: none;
-  --heading-font-weight: 600;
-  --heading1-text-shadow: none;
-  --heading1-size: 2.5em;
-  --heading2-size: 1.6em;
-  --heading3-size: 1.3em;
-  --heading4-size: 1em;
-  /* --code-font: monospace; */
-  --link-color: var(--theme-primary);
-  --link-color-dark: #068de9;
-  --link-color-hover: #aa8833;
-  --selection-background-color: #fc4a2c;
-  --selection-color: white;
-  --media-max-width: 95%;
-  --media-max-height: 95%;
-  --img-max-width: 67%;
+  --slidev-theme-primary: theme("colors.yellowPoul");
+  --slidev-theme-background-color: light-dark(#FFFFFF,#191919);
+  --slidev-theme-background-secondary-color: light-dark(#e6e6e6, #202020);
+  --slidev-theme-text-color: light-dark(#000000,#FFFFFF);
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  margin: var(--heading-margin);
-  color: var(--heading-color);
-  font-weight: var(--heading-font-weight);
-  line-height: var(--heading-line-height);
-  letter-spacing: var(--heading-letter-spacing);
-  text-transform: var(--heading-text-transform);
-  text-shadow: var(--heading-text-shadow);
-  word-wrap: break-word;
-  color: var(--color-text);
+#slide-content {
+  background-color: var(--slidev-theme-background-color);
+  color: var(--slidev-theme-text-color);
 }
 
-h1 {
-  font-size: var(--heading1-size);
-}
+.slidev-layout {
+  --slidev-heading-color: var(--slidev-theme-primary);
+  --slidev-link-color: var(--slidev-theme-text-color);
+  --slidev-link-color-hover: var(--slidev-theme-primary);
+  --slidev-bold-color: var(--slidev-theme-primary);
 
-h2 {
-  font-size: var(--heading2-size);
-}
+  --slidev-qrcode-foreground-color: var(--slidev-theme-primary);
+  --slidev-qrcode-background-color: var(--slidev-theme-background-color);
 
-h3 {
-  font-size: var(--heading3-size);
-}
+  --slidev-code-background: var(--slidev-theme-background-secondary-color);
 
-h4 {
-  font-size: var(--heading4-size);
-}
-
-h1 {
-  text-shadow: var(--heading1-text-shadow);
-}
-
-/*********************************************
- * OTHER
- *********************************************/
-p {
-  margin: var(--block-margin) 0;
-  line-height: 1.3;
-}
-
-/* Ensure certain elements are never larger than the slide itself */
-img,
-video,
-iframe {
-  max-width: var(--media-max-width);
-  max-height: var(--media-max-width);
-}
-
-strong,
-b {
-  font-weight: bold;
-  color: var(--r-heading-color);
-}
-
-em {
-  font-style: italic;
-}
-
-a {
-  color: var(--link-color);
-  &:hover {
-    color: var(--link-color-hover);
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: var(--slidev-heading-color);
   }
-}
 
-a img {
-  -webkit-transition: all 0.15s linear;
-  -moz-transition: all 0.15s linear;
-  transition: all 0.15s linear;
-  &:hover {
-    background: rgba(255, 255, 255, 0.2);
-    border-color: #fc4a2c;
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.55);
+  strong,
+  b {
+    font-weight: bold;
+    color: var(--slidev-bold-color);
   }
-  .shadow {
-    box-shadow: 5px 5px 8px #000;
-  }
-}
 
-a:has(img){
-  border: none;
-  border-style: none !important;
+  em {
+    font-style: italic;
+  }
+
+  a {
+    color: var(--slidev-link-color);
+
+    &:hover {
+      color: var(--slidev-link-color-hover);
+    }
+
+    &:has(img) {
+      @apply border-b-0;
+    }
+
+    img {
+      transition: all 0.15s linear;
+
+      &:hover {
+        @apply bg-white/20;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.55);
+      }
+      .shadow {
+        box-shadow: 5px 5px 8px #000;
+      }
+    }
+
+    code {
+      @apply p-0;
+    }
+  }
 }
