@@ -10,10 +10,22 @@
     "build": "slidev build example.md",
     "dev": "slidev example.md --open",
     "export": "slidev export example.md",
+    "pack": "bun pm pack --ignore-scripts",
+    "publish": "bun publish --ignore-scripts",
     "lint": "eslint './**/*.{ts,vue}'",
     "lint:fix": "eslint --fix './**/*.{ts,vue}'",
     "prepare": "simple-git-hooks"
   },
+  "files": [
+    "assets",
+    "components",
+    "hooks",
+    "layouts",
+    "setup",
+    "styles",
+    "types",
+    "uno.config.ts"
+  ],
   "simple-git-hooks": {
     "pre-commit": "bun run lint-staged",
     "commit-msg": "bun run commitlint --edit $1"
